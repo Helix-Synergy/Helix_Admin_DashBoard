@@ -153,12 +153,14 @@ const Admin = () => {
             </AnimatePresence>
 
             <motion.button
+              type="submit"
+              disabled={isLoggingIn}
               whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(139,92,246,0.4)" }}
               whileTap={{ scale: 0.97 }}
               type="submit"
               className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white py-3.5 rounded-xl font-semibold transition-all shadow-lg shadow-purple-500/20"
             >
-              Access Dashboard
+              {isLoggingIn ? "Authenticating…" : "Access Dashboard"}
             </motion.button>
           </form>
         </motion.div>
@@ -934,7 +936,7 @@ const ConferenceDetail = ({ conference, onBack }) => {
                         >
                           <Download size={14} />
                           <span>PDF</span>
-                        </motion.a>
+                        </motion.button>
                       </td>
                       <td className="px-4 py-3">
                         <motion.button
