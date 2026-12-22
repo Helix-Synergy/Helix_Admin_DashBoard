@@ -1271,7 +1271,7 @@ const HelixAbstractDetailsView = () => {
   const fetchAbstracts = useCallback(() => {
     setLoading(true);
     axios
-      .get("https://helix-abstract-form-backend-1.onrender.com/api/forms/all")
+      .get(`${import.meta.env.VITE_ABSTRACT_API_URL}/api/forms/all`)
       .then((res) => {
         const data = Array.isArray(res.data) ? res.data : (res.data.data || []);
         setAbstracts(data);
