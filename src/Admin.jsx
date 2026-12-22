@@ -33,20 +33,49 @@ import {
 
 /* ================= AUTH ================= */
 
+const handlePdfDownload = async (e, fileUrl, fallbackName) => {
+  e.preventDefault();
+  try {
+    const adminToken = axios.defaults.headers.common.Authorization;
+    const response = await fetch(fileUrl, { headers: adminToken ? { Authorization: adminToken } : {} });
+    if (!response.ok) throw new Error("Unable to download PDF.");
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fallbackName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error("PDF download failed:", error);
+    window.alert("Unable to download this PDF. Please refresh your admin session and try again.");
+  }
+};
+
 const Admin = () => {
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState("");
   const [showPw, setShowPw] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (password === "1234") {
+    setError("");
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/admin/login`,
+        { password }
+      );
+      if (!response.data?.token) throw new Error("Authentication response was incomplete.");
+      axios.defaults.headers.common.Authorization = `Bearer ${response.data.token}`;
       setIsAuthenticated(true);
-      setError("");
-    } else {
-      setError("Incorrect password");
-      setTimeout(() => setError(""), 2500);
+      setPassword("");
+    } catch (loginError) {
+      delete axios.defaults.headers.common.Authorization;
+      setError(loginError.response?.data?.message || "Unable to sign in. Please check your credentials.");
+      setTimeout(() => setError(""), 3500);
     }
   };
 
@@ -127,7 +156,7 @@ const Admin = () => {
     );
   }
 
-  return <Dashboard onLogout={() => setIsAuthenticated(false)} />;
+  return <Dashboard onLogout={() => { delete axios.defaults.headers.common.Authorization; setIsAuthenticated(false); }} />;
 };
 
 /* ================= DATA ================= */
@@ -247,17 +276,15 @@ const ViewModal = ({ item, type, onClose }) => {
             ))}
 
             {!isContact && item._id && (
-              <motion.a
+              <motion.button
                 whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(139,92,246,0.3)" }}
                 whileTap={{ scale: 0.97 }}
-                href={`${import.meta.env.VITE_API_URL}/abstracts/file/${item._id}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={(e) => handlePdfDownload(e, `${import.meta.env.VITE_API_URL}/abstracts/file/${item._id}`, `${item.firstName || "abstract"}.pdf`)}
                 className="flex items-center justify-center space-x-2 w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2.5 rounded-xl transition-all mt-2"
               >
                 <Download size={16} />
                 <span>Download PDF</span>
-              </motion.a>
+              </motion.button>
             )}
           </div>
         </motion.div>
