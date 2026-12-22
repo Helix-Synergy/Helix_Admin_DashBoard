@@ -162,31 +162,31 @@ const Admin = () => {
 /* ================= DATA ================= */
 
 const CONFERENCES = [
-  { name: "FOODMEET 2026", domain: "foodmeet.helixconferences.com" },
-  { name: "FOODMICRO 2026", domain: "foodmicrobiome.helixconferences.com" },
-  { name: "AGRIREGEN 2026", domain: "agritech.helixconferences.com" },
-  { name: "FOODTECH 2026", domain: "foodtech.helixconferences.com" },
-  { name: "MILLETS 2026", domain: "millets.helixconferences.com" },
-  { name: "MEDICLAVE 2026", domain: "mediclave.helixconferences.com" },
-  { name: "DIGIPATH 2026", domain: "digital-pathology.helixconferences.com" },
-  { name: "PRECISION MEDICINE 2026", domain: "precisionmedicine.helixconferences.com" },
-  { name: "AESTHETICA 2026", domain: "cosmetology.helixconferences.com" },
-  { name: "BIOCON 2026", domain: "biocon.helixconferences.com" },
-  { name: "SYNBIO 2026", domain: "syntheticbiology.helixconferences.com" },
-  { name: "MICROBIOME 2026", domain: "microbiome.helixconferences.com" },
-  { name: "RARE DISEASE 2026", domain: "raredisease.helixconferences.com" },
-  { name: "QUANTUMTECH 2026", domain: "quantumtech.helixconferences.com" },
-  { name: "ZEROTRUSTAI 2026", domain: "zerotrust-ai.helixconferences.com" },
-  { name: "SMART MATERIALS 2026", domain: "smartmaterials.helixconferences.com" },
-  { name: "MATENERGY 2026", domain: "advancedmaterials.helixconferences.com" },
-  { name: "PHARMATECH 2026", domain: "pharmatech.helixconferences.com" },
-  { name: "AI DRUG 2026", domain: "drugdiscovery.helixconferences.com" },
-  { name: "CELLGENE 2026", domain: "cellgene.helixconferences.com" },
-  { name: "PHARMACCESS 2026", domain: "pharma.helixconferences.com" },
-  { name: "NURSE SUMMIT 2026", domain: "nursesummit.helixconferences.com" },
-  { name: "AI NURSE 2026", domain: "nursing.helixconferences.com" },
-  { name: "ER SUMMIT 2026", domain: "criticalcare.helixconferences.com" },
-  { name: "NURSE LEAD 2026", domain: "nursingleadership.helixconferences.com" },
+  { name: "FOODMEET 2027", domain: "foodmeet.helixconferences.com" },
+  { name: "FOODMICRO 2027", domain: "foodmicrobiome.helixconferences.com" },
+  { name: "AGRIREGEN 2027", domain: "agritech.helixconferences.com" },
+  { name: "FOODTECH 2027", domain: "foodtech.helixconferences.com" },
+  { name: "MILLETS 2027", domain: "millets.helixconferences.com" },
+  { name: "MEDICLAVE 2027", domain: "mediclave.helixconferences.com" },
+  { name: "DIGIPATH 2027", domain: "digital-pathology.helixconferences.com" },
+  { name: "PRECISION MEDICINE 2027", domain: "precisionmedicine.helixconferences.com" },
+  { name: "AESTHETICA 2027", domain: "cosmetology.helixconferences.com" },
+  { name: "BIOCON 2027", domain: "biocon.helixconferences.com" },
+  { name: "SYNBIO 2027", domain: "syntheticbiology.helixconferences.com" },
+  { name: "MICROBIOME 2027", domain: "microbiome.helixconferences.com" },
+  { name: "RARE DISEASE 2027", domain: "raredisease.helixconferences.com" },
+  { name: "QUANTUMTECH 2027", domain: "quantumtech.helixconferences.com" },
+  { name: "ZEROTRUSTAI 2027", domain: "zerotrust-ai.helixconferences.com" },
+  { name: "SMART MATERIALS 2027", domain: "smartmaterials.helixconferences.com" },
+  { name: "MATENERGY 2027", domain: "advancedmaterials.helixconferences.com" },
+  { name: "PHARMATECH 2027", domain: "pharmatech.helixconferences.com" },
+  { name: "AI DRUG 2027", domain: "drugdiscovery.helixconferences.com" },
+  { name: "CELLGENE 2027", domain: "cellgene.helixconferences.com" },
+  { name: "PHARMACCESS 2027", domain: "pharma.helixconferences.com" },
+  { name: "NURSE SUMMIT 2027", domain: "nursesummit.helixconferences.com" },
+  { name: "AI NURSE 2027", domain: "nursing.helixconferences.com" },
+  { name: "ER SUMMIT 2027", domain: "criticalcare.helixconferences.com" },
+  { name: "NURSE LEAD 2027", domain: "nursingleadership.helixconferences.com" },
 ];
 
 /* ================= VIEW MODAL ================= */
@@ -916,17 +916,15 @@ const ConferenceDetail = ({ conference, onBack }) => {
                       <td className="px-4 py-3 text-sm text-white/60">{a.interestedIn}</td>
                       <td className="px-4 py-3 text-sm text-white/60">{a.university}</td>
                       <td className="px-4 py-3">
-                        <motion.a
+                        <motion.button
                           whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
-                          href={`${import.meta.env.VITE_API_URL}/abstracts/file/${a._id}`}
+                          onClick={(e) => handlePdfDownload(e, `${import.meta.env.VITE_API_URL}/abstracts/file/${a._id}`, `${a.firstName || "abstract"}.pdf`)}
                           className="flex items-center space-x-1 text-emerald-400 hover:text-emerald-300 text-sm transition-colors"
-                          target="_blank"
-                          rel="noopener noreferrer"
                         >
                           <Download size={14} />
                           <span>PDF</span>
-                        </motion.a>
+                        </motion.button>
                       </td>
                       <td className="px-4 py-3">
                         <motion.button
